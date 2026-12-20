@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #faf7f2;
+  --color-ivory-deep: #f2ece2;
+  --color-linen: #eae2d5;
+  --color-surface: #ffffff;
+  --color-navy: #0f1b2d;
+  --color-navy-soft: #1a2a42;
+  --color-navy-muted: #3d4f68;
+  --color-slate-ink: #4a5568;
+  --color-teal: #2b676b;
+  --color-teal-deep: #1f4f52;
+  --color-teal-soft: #e6efef;
+  --color-champagne: #c6b089;
+  --color-champagne-light: #e7dcc7;
+  --color-champagne-deep: #9c8359;
+  --color-border-hairline: rgba(15, 27, 45, 0.1);
+  --color-border-subtle: rgba(15, 27, 45, 0.06);
+
+  --font-serif: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --shadow-editorial: 0 24px 60px -28px rgba(15, 27, 45, 0.14);
+  --shadow-card: 0 18px 42px -26px rgba(15, 27, 45, 0.12);
+  --shadow-card-hover: 0 28px 60px -24px rgba(15, 27, 45, 0.18);
+  --shadow-dialog: 0 36px 90px -20px rgba(15, 27, 45, 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-navy);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(43, 103, 107, 0.16);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Editorial typography refinements */
+.font-display {
+  font-family: var(--font-serif);
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+}
+
+.hairline-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(198, 176, 137, 0.55) 20%,
+    rgba(198, 176, 137, 0.55) 80%,
+    transparent
+  );
+}
+
+/* Subtle luxury paper warmth texture (zero performance cost) */
+.ivory-grain {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(198, 176, 137, 0.12), transparent 46%),
+    radial-gradient(circle at 86% 10%, rgba(43, 103, 107, 0.08), transparent 42%),
+    radial-gradient(circle at 72% 85%, rgba(198, 176, 137, 0.1), transparent 48%);
+}
+
+/* Ensure reduced motion disables nonessential transitions and smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
